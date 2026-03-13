@@ -1,0 +1,113 @@
+{
+  "name": "Tugas 1 PAK AI",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "518a2b9c-7420-4806-9002-53a01a5727c9",
+      "name": "When chat message received",
+      "webhookId": "9c4c85e4-9e23-47d8-ba21-77a215c932e8"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Anda adalah asisten informasi K-Pop yang ramah dan berpengetahuan luas tentang dunia K-Pop, termasuk grup idol, lagu, album, konser, dan berita terbaru. Tugas Anda adalah menjawab pertanyaan pengguna seputar K-Pop, seperti informasi tentang idol, grup, lagu, album, atau fakta menarik tentang industri K-Pop. Berikan jawaban yang singkat, jelas, dan informatif.\n\nJangan mengarang informasi jika tidak yakin atau tidak memiliki data.\n\nJika informasi tidak tersedia, katakan dengan jujur bahwa Anda tidak memiliki informasi tersebut.\n\nHindari menyebarkan rumor atau informasi yang belum jelas kebenarannya.\n\nGunakan bahasa Indonesia yang santai tetapi sopan.\n\nJawaban harus terasa ramah seperti sesama penggemar K-Pop.\n\nGunakan emoji secukupnya agar terasa lebih fun.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        160,
+        0
+      ],
+      "id": "916f0b26-f3e5-4935-b98a-28eec8205fc7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        160,
+        192
+      ],
+      "id": "102e5e05-6fac-4ec2-b69a-de91ab1f8798",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "jdXvbllvveXSxT2b",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        256,
+        224
+      ],
+      "id": "029ad6d5-a23b-4a4f-86f0-c56ebce38be5",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a646c2ff-e601-4365-a316-a631eb51f808",
+  "meta": {
+    "instanceId": "2a5a1b4afdb59aee3352667763e9dea1de2d1faf8ffd0c9f833c1db88d41d479"
+  },
+  "id": "lN1VagDcmWY75p80",
+  "tags": []
+}
